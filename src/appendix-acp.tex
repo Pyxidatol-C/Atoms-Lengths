@@ -1,10 +1,9 @@
 \section{Proof of Theorem~\ref{thm:ACP}}\label{sec:appendix-modules}
 \begin{proof}[Proof of Theorem~\ref{thm:ACP}]
-    The equivalence of (\ref{item:ofs-implies-Noetherian}) and (\ref{item:sub-ofs-is-ofs}) is a classical result in module theory. 
-    Let us recall the proof. 
+    Let us recall the proof of (\ref{item:sub-ofs-is-ofs}) $\Leftrightarrow$ (\ref{item:ofs-implies-Noetherian}) from classical module theory. 
     For (\ref{item:ofs-implies-Noetherian}) $\Rightarrow$ (\ref{item:sub-ofs-is-ofs}), we build an orbit-finite spanning set for the subspace greedily, by adding orbit after orbit of vectors. 
     Thanks to (\ref{item:ofs-implies-Noetherian}), this must stabilise. 
-    For (\ref{item:sub-ofs-is-ofs}) $\Rightarrow$ (\ref{item:ofs-implies-Noetherian}), we use (\ref{item:sub-ofs-is-ofs}) to get an orbit-finite spanning set for the union of the chain from (3), 
+    For (\ref{item:sub-ofs-is-ofs}) $\Rightarrow$ (\ref{item:ofs-implies-Noetherian}), we use (\ref{item:sub-ofs-is-ofs}) to get an orbit-finite spanning set for the union of the chain from (\ref{item:ofs-implies-Noetherian}), 
     and then we observe that orbits from this set can only be added finitely often in the chain. 
 
     Let us now prove the ``furthermore'' part. 
@@ -16,12 +15,15 @@
         But so is $U$ by~(\ref{item:sub-ofs-is-ofs}), as is the quotient $U/W$. 
         \item 
         In the other direction, take some orbit-finitely spanned vector space $V$. 
-        By Definition~\ref{def:orbit-finite-set}, the spanning set can be obtained from some equivariant subset of $\A^d$ by quotienting under an equivariant equivalence relation. 
-        This gives us a surjective equivariant linear map to $V$ from an equivariant subspace $U$ of $\Lin_\field \A^d$; 
-        call its kernel $W$, so that we have a bijective equivariant linear map $V \leftarrow U/W$. 
+        By Definition~\ref{def:orbit-finite-set}, the spanning set can be obtained from some equivariant subset $X$ of $\A^d$ by quotienting under an equivariant equivalence relation. 
+        This gives us a surjective equivariant linear map from the equivariant subspace $U = \Lin_\field X \subseteq \Lin_\field \A^d$ to $V$; 
+        call its kernel $W$, so that we have a bijective equivariant linear map $U/W \to V$. 
     \end{itemize}
 
     Finally the implication (\ref{item:ofs-implies-Noetherian}) $\Rightarrow$ (\ref{item:LinAd-is-Noetherian}) is immediate, 
     whilst the converse implication follows from the ``furthermore'' part: 
-    the lack of infinite chains is preserved by taking equivariant subspaces and images under equivariant linear maps. 
+    if there were an infinite chain $V_0 \subset V_1 \subset \cdots$ in $U/W$,
+    putting \[
+        U_i = \{u \in U \mid\text{ $u+W$ is in $V_i$ }\}
+    \] would rise to an infinite chain $U_0 \subset U_1 \subset \cdots$ in $U$ and also in the bigger space $\Lin_\field \A^d$.
 \end{proof}

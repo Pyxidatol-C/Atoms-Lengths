@@ -1,28 +1,29 @@
 
 \section{Proof of Theorem~\ref{thm:have-oligomorphic-approximation}(\ref{item:rado-has-oligomorphic-approximation})}\label{sec:appendix-symplectic}
 To show that the Rado graph is oligomorphically approximated, we introduce a family of graphs defined from symplectic vector spaces over the two-element field.
-
-These spaces, described as a classical geometry, are treated in classical textbooks such as \cite[pp.~114--121]{Artin_symplectic} and \cite[pp.~75--83]{Aschbacher_symplectic}.
-In particular the countable-dimensional symplectic vector space is smoothly approximated, and indeed it is used as a basic building block in~\cite{KLM89}.
+These spaces, described as a classical geometry, are treated in classical textbooks such as \cite[pp.~75--83]{Aschbacher_symplectic} and used as a basic building block in~\cite{KLM89}.
+Nonetheless, we still find it useful to present a self-contained exposition here, aimed at a broader audience.
+We will first recall the proof that the countable-dimensional symplectic vector space is smoothly approximated,
+and then explain how this helps with the Rado graph.
 
 
 \subsection{Symplectic vector spaces}
-Let $\ff$ denote a finite field.
+Fix a finite field $\ff$.
 \begin{definition}
     A \emph{symplectic vector space} is an $\ff$-vector space $\W$ 
     equipped with a bilinear form $\omega: \W \times \W \to \ff$ that is
     \begin{bracketenumerate}
-        \item alternating: $\omega(v, v) = 0$ for all $v$; and
-        \item non-degenerate: if $\omega(v, w) = 0$ for all $w$ then $v = 0$.
+        \item \emph{alternating}: $\omega(v, v) = 0$ for all $v$; and
+        \item \emph{non-degenerate}: if $\omega(v, w) = 0$ for all $w$, then $v = 0$.
     \end{bracketenumerate}    
     Model-theoretically, we start with the vocabulary of the vector atoms from Example~\ref{ex:vector-space-atoms} 
-    and, to speak about $\omega$, add a binary predicate for every element of $\ff$.
+    and, to speak about $\omega$, add a binary relation $\omega(-, -) = \lambda$ for every $\lambda \in \ff$.
 \end{definition}
 
 
 
-\begin{example}
-    Let $\W_n$ be the $\ff$-vector space with basis \[e_1  , \ldots, e_n, f_1, \ldots, f_n.\]
+\begin{example}\label{ex:canonical-symplectic-space}
+    Let $\W_n$ be the $\ff$-vector space with basis $e_1  , \ldots, e_n, f_1, \ldots, f_n$.
     Define $\omega$ by bilinearly extending
     \begin{equation}\label{eq:symplectic-basis}
         \omega(e_i, f_i) = 1 = -\omega(f_i, e_i),\quad
@@ -30,22 +31,23 @@ Let $\ff$ denote a finite field.
         \tag{$\ddagger$}
     \end{equation}
     one may straightforwardly check that $\omega$ is alternating and non-degenerate.
-    Moreover, noticing that $\W_0 \subseteq \W_1 \subseteq \W_2 \subseteq \cdots$,
-    we obtain a countable-dimensional symplectic vector space $\W_\infty = \bigcup_n \W_n$.
+    Moreover, as $\W_0 \subseteq \W_1 \subseteq \W_2 \subseteq \cdots$,
+    we obtain a countable-dimensional symplectic vector space $\bigcup_n \W_n$.
 \lipicsEnd\end{example}
 
-We will refer to vectors satisfying \eqref{eq:symplectic-basis} as a \emph{symplectic subbasis}. 
+We will refer to any vectors $e_1, \dots, e_n, f_1, \dots, f_n$ satisfying~\eqref{eq:symplectic-basis} as a \emph{symplectic subbasis}. 
+(This is not standard terminology.)
 As the name suggests, such vectors must be linearly independent:
-if $v = \sum_i \lambda_i e_i + \mu_i f_i = 0$, then $\lambda_i = \omega(v, f_i) = 0$ and $\mu_i = \omega(e_i, v) = 0$ for each $i$.
-Such bases behave very much like the usual bases.
+if \(
+    v = \sum_i \lambda_i e_i + \mu_i f_i
+\) is the zero vector, then $\lambda_i = \omega(v, f_i) = 0$ and $\mu_i = \omega(e_i, v) = 0$ for each $i$.
+We shall see that symplectic subbases behave very much like linearly independent subsets.
 
-\begin{proposition}\label{prop:symplectic-basis}
+\begin{lemma}\label{lem:symplectic-basis}
     Assume that $\W$ is a symplectic vector space that is at most countable.
-    Then any finite symplectic subbasis \[
-        e_1, \ldots, e_n, f_1, \ldots, f_n
-    \] 
+    Then any finite symplectic subbasis $e_1, \dots, e_n, f_1, \dots, f_n$
     can be extended to a symplectic subbasis that spans the whole $\W$ (i.e.~a symplectic basis).
-\end{proposition}
+\end{lemma}
 \begin{proof}
     Suppose that $e_1, \ldots, e_n, f_1, \ldots, f_n$ do not already span $\W$;
     take $v$ to be a witness (that is least according to some fixed enumeration of $\W$ 
@@ -54,20 +56,20 @@ Such bases behave very much like the usual bases.
     \[
         e_{n+1} = v - \sum_{i=1}^n \omega(e_i, v) f_i + \sum_{i=1}^n \omega(f_i, v) e_i
     \]
-    so that $\omega(e_i, e_{n+1}) = 0 = \omega(f_i, e_{n+1})$.
+    so that $\omega(e_i, e_{n+1}) = 0 = \omega(f_i, e_{n+1})$ for $1 \leq i \leq n$.
     This cannot be the zero vector lest we contradict the choice of $v$.
-    By the non-degeneracy of $\omega$, there is~---~rescaling if necessary~---~some $w$ such that $\omega(e_{n+1}, w) = 1$. 
+    As $\omega$ is non-degenerate, there is~--~rescaling if necessary~--~some $w$ such that $\omega(e_{n+1}, w) = 1$. 
     Now define
     \[
         f_{n+1} = w - \sum_{i=1}^n \omega(e_i, w) f_i + \sum_{i=1}^n \omega(f_i, w) e_i
     \]
     in a similar manner, 
-    making $e_1, \ldots, e_n, e_{n+1}, f_1, \ldots, f_n, f_{n+1}$ a symplectic subbasis that spans $v$.
+    making $e_1, \ldots, e_n, e_{n+1}, f_1, \ldots, f_n, f_{n+1}$ a symplectic subbasis whose span contains $v$.
     We go through every element of $\W$ by continuing this way.
 \end{proof}
 
-We may even forget some pairs.
-\begin{proposition}\label{prop:symplectic-basis-and-a-half}\textcolor{gray}
+We may even allow some $e_i$ to appear without a corresponding $f_i$, under a finiteness assumption:
+\begin{lemma}\label{lem:symplectic-basis-and-a-half}
     Now assume $\W$ is a finite-dimensional symplectic vector space.
     Let 
     \begin{align*} 
@@ -75,10 +77,8 @@ We may even forget some pairs.
         &f_1, \ldots, f_n
     \end{align*}
     be linearly independent vectors satisfying \eqref{eq:symplectic-basis}.
-    Then we can find the missing $f_{n+1}, \ldots, f_{n+k}$ to form a symplectic subbasis.
-\end{proposition}
-\color{black}
-
+    Then we can extend this collection to a symplectic basis of $\W$.
+\end{lemma}
 \begin{proof}
     Suppose we have found $f_{n+1}, \ldots, f_{n+i}$ already such that
     \begin{align*}
@@ -86,293 +86,263 @@ We may even forget some pairs.
         &f_1, \ldots, f_n, f_{n+1}, \ldots, f_{n+i}
     \end{align*}
     satisfy \eqref{eq:symplectic-basis}.
-    Notice these vectors are linearly independent:
+    Notice that these vectors are linearly independent:
     in a linear combination that sums to $0$,
-    the coefficients of $e_1, f_1, \dots, e_{n+i}, f_{n+i}$ must be zero,
-    and we assumed that $e_{n+i+1}, \dots, e_{n+k}$ are linearly independent.
-    By extending these to a basis $B$ of $\W$, we may define a linear function 
-    \[
+    the coefficients of $e_1, \dots, e_{n+i}, f_1, \dots, f_{n+i}$ must be zero;
+    but we assumed that $e_{n+i+1}, \dots, e_{n+k}$ are linearly independent.
+    By extending these linearly independent vectors to a basis $B$ of $\W$, we may define a linear function 
+    \(
         \psi : \W \to \ff
-    \]
-    which sends $e_{n+i+1}$ to $1$ but every other $b \in B$ to $0$.
-    Now apply Proposition~\ref{prop:symplectic-basis} to obtain a symplectic basis $e'_1, f'_1, \dots, e'_m, f'_m$ of $\W$, and put
+    \)
+    that sends $e_{n+i+1}$ to $1$ but every other $b \in B$ to $0$.
+    Now apply Lemma~\ref{lem:symplectic-basis} to obtain a new symplectic basis $e'_1, \dots, e'_m, f'_1, \dots, f'_m$ of $\W$, and put
     \[
-        f_{n+i+1} = \sum_{j=1}^m \psi(e'_j) f'_j - \psi(f'_j) e'_j;
+        f_{n+i+1} = \sum_{j=1}^m \psi(e'_j) f'_j - \psi(f'_j) e'_j.
     \]
-    then $\omega(-, f_{n+i+1})$ agrees with $\psi$ on this symplectic basis, so by linearity they must be the same function.
+    Then $\omega(-, f_{n+i+1})$ agrees with $\psi$ on this symplectic basis, so by linearity they must be the same function.
     In particular 
-    \[
+    \(
         \omega(e_{n+i+1}, f_{n+i+1}) = \psi(e_{n+i+1}) = 1,
-    \]
+    \)
     whereas $\psi(e_1), \dots, \psi(e_{n+k}), \psi(f_1), \dots, \psi(f_{n+i})$ are all $0$.
     Thus we have \eqref{eq:symplectic-basis} as required.
+    Finally, to complete this symplectic subbasis to a symplectic basis, we use Lemma~\ref{lem:symplectic-basis} again.
 \end{proof}
 
+
 Given two symplectic vector spaces $\W$ and $\W'$,
-we call a function $\alpha$ between $X \subseteq \W$ and $X' \subseteq \W'$ \emph{isometric} if 
-$\omega(\alpha(x_1), \alpha(x_2)) = \omega(x_1, x_2)$ for all $x_1, x_2 \in X$.
-We can make an easy observation:
-\begin{lemma}\label{lem:symplectic-basis-gives-isometry}
-Let $\{e_i, f_i \mid i \in I\} \subseteq \W$, $\{e'_j, f'_j \mid j \in J\} \subseteq \W'$ be two symplectic bases
-and let $\alpha : I \to J$ be a bijection.
-Then 
-\[
-    e_i \mapsto e'_{\alpha(i)}, f_i \mapsto f'_{\alpha(i)}
-\]
-defines an isometric linear bijection $\langle e_i, f_i \rangle \to \langle e'_j, f'_j \rangle$.
+note that an embedding $\alpha$ from $X \subseteq \W$ to $X' \subseteq \W'$ is an injective linear map (from the span of $X$ to the span of $X'$) that satisfies $\omega(x_1, x_2) = \omega(\alpha(x_1), \alpha(x_2))$ for all $x_1, x_2 \in X$.
+We call any map satisfying the latter condition \emph{isometric}. 
+(This is more standard terminology.)
+
+Now, if $e_1, \dots, e_n, f_1, \dots, f_n$ is a symplectic basis for $\W$ and $e'_1, \dots, e'_n, f'_1, \dots, f'_n$ is a symplectic basis for $\W'$ of the same size,
+then $e_i \mapsto e'_i, f_i \mapsto f'_i$ defines an isometric linear bijection $\W \to \W'$, i.e.~an isomorphism.
+It follows by Lemma~\ref{lem:symplectic-basis} that, up to isomorphism, the $\W_n$'s from Example~\ref{ex:canonical-symplectic-space} are all the finite-dimensional symplectic $\ff$-vector spaces;
+similarly, $\bigcup_n \W_n$ is the unique countable(-dimensional) symplectic $\ff$-vector space.
+We shall now show that they are all homogeneous:
+
+\begin{lemma}[Witt's Extension Theorem] \label{lem:symplectic-witt-extension}
+    For $n = 0,1,\dots$, any embedding $\alpha$ of $X \subseteq \W_n$ into $\W_n$ 
+    can be extended to an automorphism of $\W_n$.
 \end{lemma}
-
-It then follows from Proposition~\ref{prop:symplectic-basis} that, 
-up to isometric linear bijections, 
-\[\W_0, \W_1, \W_2, \ldots, \W_\infty\] are all the countable symplectic vector spaces.
-Whilst we may deduce that $\W_\infty$ is oligomorphic by appealing to Ryll-Nardzewski,
-we will opt for another approach that establishes smooth approximation and gives an explicit orbit count.
-\textcolor{magenta}{Mention homogeneity too.}
-
-\textcolor{magenta}{Explain automorphism, and mention we treat $\omega$ as two binary relations.}
-
-\begin{proposition}[Witt Extension] \label{prop:symplectic-witt-extension}
-    Any isometric linear injection $\alpha : \langle X \rangle \subseteq \W_n \to \W_n$ 
-    can be extended to an isometric linear bijection of $\W_n$ to itself (i.e.~an automorphism),
-    and in turn to one of $\W_\infty$ to itself.
-\end{proposition}
-
 \begin{proof}
-    To begin with, find a basis $x_1, \ldots, x_k$ for the subspace $W = \{ w \in \langle X \rangle \mid \forall x \in X : \omega(w, x) = 0 \}$ 
-    and extend it to a basis \(
-        x_1, \ldots, x_k, x_{k+1}, \ldots, x_d
-    \) for $\langle X \rangle$.
-    Notice that
+    By taking the span of $X$ and extending $\alpha$ linearly, we may assume that $X$ is a subspace of $\W_n$.
+    Consider the subspace
     \[
-        U = \langle x_{k+1}, \ldots, x_d \rangle
-    \] must be a symplectic subspace:
-    as it intersects with $W$ trivially, 
-    given any non-zero vector $u \in U$ we must have $0 \neq \omega(u, w + u') = \omega(u, u')$ for some $w \in W$ and $u' \in U$.
-    Hence use Proposition~\ref{prop:symplectic-basis} to find a symplectic basis
-    \(
-        e_1, \ldots, e_n,
-        f_1, \ldots, f_n
-    \)
-    for $U$.
-    Observe that 
+        X_0 = \{ x \in X \mid\text{ $\omega(x, x') = 0$ for all $x' \in X$ }\} 
+    \]
+    of $X$, and find a complementary subspace $X_1$ so that $X = X_0 \oplus X_1$.  
+    Notice that $\omega$ is still non-degenerate (and certainly alternating) when restricted to $X_1$:
+    as $\omega(x_1, x'_0 + x'_1) = \omega(x_1, x'_1)$, if $x_1 \in X_1$ satisfies $\omega(x_1, x'_1) = 0$ for all $x'_1 \in X_1$, then $x_1$ must be in $X_0 \cap X_1 = \{0\}$.
+    So $X_1$ is a symplectic subspace, and we may apply Lemma~\ref{lem:symplectic-basis} to find a symplectic basis $e_1, \dots, e_n, f_1, \dots, f_n$ for $X_1$. 
+    
+    Now let $e_{n+1}, \dots, e_{n+k}$ be any basis for $X_0$.
+    Then the vectors
     \begin{align*}
         &e_1, \ldots, e_n, x_1, \ldots, x_k, \\
         &f_1, \ldots, f_n
     \end{align*}
-    form a basis for $\langle X \rangle$ and satisfy \eqref{eq:symplectic-basis}.
-    On the other hand,
+    form a basis for $X$ and satisfy \eqref{eq:symplectic-basis}.
+    As $\alpha$ is an isometric linear injection, the vectors
     \begin{align*}
         &\alpha(e_1), \ldots, \alpha(e_n), \alpha(x_1), \ldots, \alpha(x_k), \\
         &\alpha(f_1), \ldots, \alpha(f_n)
     \end{align*}
-    form a basis for $\alpha(\langle X \rangle)$ and also satisfy \eqref{eq:symplectic-basis}.
-    Therefore apply Proposition~\ref{prop:symplectic-basis-and-a-half} twice to find the missing 
-    $y_1, \ldots, y_k$ and $y'_1, \ldots, y'_k$ and form two symplectic subbases~---~call them $\mathcal{B}$ and $\mathcal{B}'$.
-    They are of the same size.
-
-    Now, by using Proposition~\ref{prop:symplectic-basis}, extend $\mathcal{B}$ and $\mathcal{B}'$ to symplectic subbases $\mathcal{C}$ and $\mathcal{C}'$ that span $\W_n$.
-    These must both have size $2n$, 
-    so by Lemma~\ref{lem:symplectic-basis-gives-isometry} we obtain an isometric linear automorphism $\beta : \W_n \to \W_n$ extending $\alpha$.
-
-    \textcolor{magenta}{just call them automorphisms??}
-    To finish, notice that $\mathcal{C}, e_{n+1}, \ldots, f_{n+1}, \ldots$ form a symplectic subbasis spanning $\W_\infty$, as do $\mathcal{C}', e_{n+1}, \ldots, f_{n+1}, \ldots$.
-    We obtain from Lemma~\ref{lem:symplectic-basis-gives-isometry} another time an isometric linear automorphism $\gamma : \W_\infty \to \W_\infty$ extending $\beta$ 
-    that is the identity almost everywhere.
+    form a basis for $\alpha(X)$ and also satisfy \eqref{eq:symplectic-basis}.
+    Therefore, we may apply Lemma~\ref{lem:symplectic-basis-and-a-half} twice and extend these to two symplectic bases for $\W_n$.
+    The two bases must have the same size, and we thus obtain an automorphism of $\W_n$ extending $\alpha$.
 \end{proof}
 
-
-\begin{proposition}\label{prop:symplectic-oligomorphic}
-    $\W_\infty^k$ has precisely \(
-        \sum_{d = 0}^k \begin{bsmallmatrix}k \\ d \end{bsmallmatrix}_q \cdot q^{\binom{d}{2}}
-    \) orbits under $\Aut(\W_\infty)$,
-    where $q = \vert \ff \vert$ and \[
-        \begin{bmatrix}k \\ d \end{bmatrix}_q 
-        = \frac{
-            (q^k - 1)(q^{k-1} - 1) \cdots (q^{k-d+1} - 1)
-        }{
-            (q^d - 1) (q^{d-1} - 1) \cdots (q^1 - 1)
-        }
-    \] is the q-binomial coefficient. 
-    % OEIS A006116 if "q = 1", for bit-vector atoms.
-\end{proposition}
-\begin{remark}
-    To anticipate the next subsection, we note a similarity with the Rado graph: 
-    in $\G^k$ there are \[
-        \sum_{d=0}^k \left\{\begin{matrix}k \\ d \end{matrix}\right\} \cdot 2^{\binom{d}{2}}
-        \geq 
-        \sum_{d = 0}^k \begin{bmatrix}k \\ d \end{bmatrix}_2 \cdot 2^{\binom{d}{2}}
-    \] orbits,
-    where the curly brackets count the number equivalence relations with $d$ classes on a $k$-element set.
-\end{remark}
-
+\begin{corollary}\label{cor:W_infty-is-homogeneous}
+    $\bigcup_n \W_n$ is also homogeneous.
+\end{corollary}
 \begin{proof}
-    To each $v_\bullet \in \W_\infty^k$ we associate a \emph{type}, 
-    which comprises the following data:
-    \begin{enumerate}
-        \item 
-        pivot indices $I \subseteq \{1, \ldots, k\}$ containing every $i$ 
-        such that $v_i$ is not spanned by $v_1, \ldots, v_{i-1}$~---~so we inductively ensure that $$\{v_{i'} \mid i' \in I, i' \leq i\}$$ is a basis for $\langle v_1, \ldots, v_i \rangle$;
-
-        \item 
-        for each $j \not\in I$, an assignment $\Lambda_j : \{i \in I \mid i < j\} \to \ff$
-        such that $v_j = \sum_{i \in I, i < j} \Lambda_j(i) v_i$;
-
-        \item 
-        a map $\Omega : \binom{I}{2} \to \ff$ defined by $\Omega(\{i' < i\}) = \omega(v_{i'}, v_{i})$.
-    \end{enumerate}
-    If $\pi : \W_\infty \to \W_\infty$ is an isometric linear bijection,
-    then $v_\bullet = (v_1, \ldots, v_k)$ and $\pi \cdot v_\bullet = (\pi(v_1), \ldots, \pi(v_k))$ evidently share the same type.
-    Conversely, if $w_\bullet$ has the type of $v_\bullet$,
-    then
-    \begin{align*}
-        \alpha : \langle v_i \mid i \in I \rangle 
-        &\to \langle w_i \mid i \in I \rangle 
-        \subseteq \W_n \\
-        v_i &\mapsto w_i
-    \end{align*}
-    gives an isometric linear injection for some large enough $n$.
-    Observe that $\alpha$ must send $v_j \mapsto w_j$ for $j \not\in I$ too,
-    and that it may be extended to an isometric linear automorphism $\pi$ of $\W_\infty$ by Proposition~\ref{prop:symplectic-witt-extension}.
-    Furthermore we can find some $v_\bullet$ that realises any given type $(I, \{\Lambda_j\}_j, \Omega)$:
-    it suffices to put
-    \[
-        v_i = e_i + \sum_{i' \in I, i' < i} \Omega(i', i) f_{i'}
-    \]
-    for $i \in I$ and $v_j = \sum_{i \in I, i < j} \Lambda_j(i) v_i$ for $j \not\in I$.
-    Therefore the number of types is precisely the number of orbits in $\W_\infty^k$.
-
-    Finally, we do some combinatorics.
-    Fix $0 \leq d \leq k$ and count the number of types with $|I| = d$.
-    There are $q^{\binom{d}{2}}$ choices for $\Omega$ and say $\#_{k, d}$ choices for the $\Lambda_j$'s;
-    the two can be chosen independently.
-    In total, this gives
-    \[
-        \sum_{d=0}^k q^{\binom{d}{2}} \cdot \#_{k, d} 
-    \]
-    types for vectors in $\W_\infty^d$.
-    So focus on $\#_{k, d}$, the number of \emph{linear types}~---~i.e.~$(I, \{\Lambda_j\}_j)$, ignoring $\Omega$~---~in $\W_\infty^k$.
-    (Incidentally $\sum_{d=0}^k \#_{k, d}$ is the number of orbits in $\W_\infty^k$ or, more generally, any countable-dimensional $\ff$-vector space under linear automorphisms.)
-    On the small values we easily check that \begin{align*}
-        &\#_{0, 0} = 1 = \begin{bsmallmatrix}0 \\ 0\end{bsmallmatrix}_q, \\
-        &\#_{1, 0} = 1 = \begin{bsmallmatrix}1 \\ 0\end{bsmallmatrix}_q,\qquad
-        \#_{1, 1} = 1 = \begin{bsmallmatrix}1 \\ 1\end{bsmallmatrix}_q.
-    \end{align*}
-    Given a linear type in $\W_\infty^k$ with $\vert I \vert = d$, 
-    we either have $1 \in I$ or $I \subseteq \{2, \ldots, k\}$.
-    In the first case, the linear type is specified by one of the $\#_{k-1, d-1}$ linear types in $\W_\infty^{k-1}$
-    together with how $v_1$ is involved in the span of the $(k - 1) - (d - 1)$ non-pivot vectors.
-    In the second case, the linear type is simply one of the $\#_{k-1, d}$ linear types in $\W_\infty^{k-1}$.
-    Thus 
-    \begin{align*}
-        \#_{k, d} 
-        &= q^{k-d} \cdot \#_{k-1, d-1} + \#_{k-1, d} \\
-        &= q^{k-d} \cdot \begin{bmatrix}k-1 \\ d-1\end{bmatrix}_q + \begin{bmatrix}k-1 \\ d\end{bmatrix}_q
-        = \begin{bmatrix}k \\ d\end{bmatrix}_q.
-        \qedhere
-    \end{align*}
+    Let $\alpha$ be an embedding of a finite subset $X \subseteq \bigcup_n \W_n$ into $\bigcup_n \W_n$.
+    Then $\alpha$ is an embedding of $X \subseteq \W_{n'}$ into $\W_{n'}$ for some large enough $n'$,
+    so by Lemma~\ref{lem:symplectic-witt-extension} some $\beta \in \Aut(\W_{n'})$ restricts to $\alpha$.
+    But we can easily extend $\beta$ to an automorphism of $\bigcup_n \W_n$ by mapping $e_{n'+i} \mapsto e_{n'+i}, f_{n'+i} \mapsto f_{n'+i}$ for all $i \geq 1$.
 \end{proof}
 
-\begin{theorem}\label{thm:symplectic-smooth-approximation}
-    The symplectic vector space $\W_\infty$ is smoothly approximated by 
-    $\W_0 \subseteq \W_1 \subseteq \W_2 \subseteq \cdots$.
-\end{theorem}
+To prove that $\bigcup_n \W_n$ is smoothly approximated by the family of its finite-dimensional symplectic subspaces, 
+we still need to show that $\bigcup_n \W_n$ is oligomorphic.
+Whilst this follows from $\omega$-categoricity, we will use homogeneity to find an exact orbit count:
 
-As smooth approximation is a special case of oligomorphic approximation, 
-by Theorem~\ref{thm:weak-smooth-approximation-finite-length} we establish the finite length property of yet another \textcolor{magenta}{family} of structures:
+\begin{lemma}\label{lem:symplectic-oligomorphic}
+    Write $q = \left\vert\ff\right\vert$.
+    In the countable $\ff$-vector space and the countable symplectic $\ff$-vector space respectively, 
+    there are
+    \(
+        \sum_{m = 0}^d \begin{bsmallmatrix}d \\ m \end{bsmallmatrix}_q
+    \) 
+    and
+    \(
+        \sum_{m = 0}^d \begin{bsmallmatrix}d \\ m \end{bsmallmatrix}_q \cdot q^{\binom{m}{2}}
+    \) orbits of $d$-tuples.
+    Here we use the Gaussian q-binomial coefficient \[
+        \begin{bmatrix}d \\ m \end{bmatrix}_q 
+        = \frac{
+            (1 + q + \cdots + q^{d-1}) \cdot (1 + q + \cdots + q^{d-2}) \cdots (1 + q + \cdots + q^{d-m})
+        }{
+            (1 + q + \cdots + q^{m-1}) \cdot (1 + q + \cdots + q^{m-2}) \cdots (1 + q) \cdot 1
+        }.
+    \] 
+\end{lemma}
+\begin{proof}
+    To each $d$-tuple $v_\bullet \in (\bigcup_n \W_n)^d$ we associate the following data:
+    \begin{bracketenumerate}
+        \item 
+        pivot indices $I \subseteq \{1, \ldots, d\}$,
+        where $i \in I$ if and only if $v_i$ is not spanned by the vectors $v_1, \ldots, v_{i-1}$ that come before;
+
+        \item 
+        an assignment $\lambda_j : \{i \in I \mid i < j\} \to \ff$, for each $j \not\in I$,
+        such that $v_j = \sum_{i \in I, i < j} \lambda_j(i) \cdot v_i$;
+
+        \item 
+        and a map $\mu : \binom{I}{2} \to \ff$, where $\mu(\{i > i'\}) = \omega(v_{i}, v_{i'})$ for pivot indices $i, i' \in I$.
+    \end{bracketenumerate}
+    Then two $d$-tuples are:
+    \begin{itemize}
+        \item 
+        in the same orbit under linear bijections $\bigcup_n \W_n \to \bigcup_n \W_n$ if and only if they have the same data~(1) and~(2), 
+        since $\bigcup_n \W_n$ is homogeneous as a vector space (see Example~\ref{ex:vector-space-atoms}); and
+
+        \item
+        in the same orbit under isometric linear bijections $\bigcup_n \W_n \to \bigcup_n \W_n$ if and only if they have the same data~(1),~(2), and~(3),
+        since $\bigcup_n \W_n$ is moreover homogeneous as a symplectic vector space by Lemma~\ref{lem:symplectic-witt-extension}.
+    \end{itemize} 
+    Also, given any $(I, \{\lambda_j\}_{j \not\in I}, \mu)$, we can find some $v_\bullet \in (\bigcup_n \W_n)^d$ with these data~--~put:
+    \[
+        v_i = \sum_{i' \in I, i' < i} \mu(\{i > i'\}) \cdot e_{i'} + f_i\text{ for $i \in I$,}\quad
+        \text{and }v_j = \sum_{i \in I, i < j} \lambda_j(i) \cdot v_i \text{ for $j \not\in I$}.
+    \]
+    So it remains to check that, for $m \leq d$, there are $\begin{bsmallmatrix}d \\ m \end{bsmallmatrix}_{\left\vert\ff\right\vert}$ choices for $(I, \{\lambda_j\}_{j \not\in I})$ with $I$ being an $m$-element subset of $\{1, \dots, d\}$.
+
+    We proceed by induction on $d$, noting that the counts match if $m = 0$:
+    we have $\begin{bsmallmatrix}d \\ 0\end{bsmallmatrix}_{\left\vert\ff\right\vert} = 1$.
+    Now if $I$ is an $(m+1)$-element subset of $\{1, \dots, d, d + 1\}$, 
+    either $d+1 \in I$ or $I \subseteq \{1, \dots, d\}$.
+    \begin{itemize}
+        \item 
+        In the first case, $I' = I \setminus \{d+1\}$ is an $m$-element subset of $\{1, \dots, d\}$, 
+        and by the inductive hypothesis we have $\begin{bsmallmatrix}d \\ m\end{bsmallmatrix}_{\left\vert\ff\right\vert}$ choices for the $\lambda_j$'s with $j \in \{1, \dots, d\} \setminus I' = \{1, \dots, d, d+1\} \setminus I$.
+
+        \item 
+        In the second case, by the inductive hypothesis we have $\begin{bsmallmatrix}d \\ m+1\end{bsmallmatrix}_{\left\vert\ff\right\vert}$ choices for the $\lambda_j$'s with $j \in \{1, \dots, d\} \setminus I$, 
+        and we have $\left\vert \ff^{m+1} \right\vert$ choices for $\lambda_{d+1}$~--~these can be made independently.
+    \end{itemize}
+    Altogether, there are
+    \[
+        \begin{bmatrix}d \\ m\end{bmatrix}_{\left\vert \ff \right\vert} + \begin{bmatrix}d \\ m+1\end{bmatrix}_{\left\vert \ff \right\vert} \cdot \left\vert \ff \right\vert^{m+1}
+        = \begin{bmatrix}d+1 \\ m+1\end{bmatrix}_{\left\vert \ff \right\vert}
+    \]
+    choices for $(I, \{\lambda_j\}_{j \in \{1, \dots, d+1\} \setminus I})$.
+\end{proof}
+
+In light of the results above, we conclude:
 \begin{corollary}
-    The symplectic $\ff$-vector space $\W_\infty$ has the finite length property over any field of characteristic $0$.
+    For any finite field $\ff$, the countable symplectic $\ff$-vector space $\bigcup_n \W_n$ is smoothly approximated by all its finite-dimensional symplectic subspaces.
+    By Theorems~\ref{thm:have-oligomorphic-approximation}(\ref{item:smooth-implies-oligomorphic-approximation}) and~\ref{thm:weak-smooth-approximation-finite-length}, 
+    it has the finite length property over any field of characteristic $0$ (unlike $\ff$ itself).
 \end{corollary}
 
 
 
 
 \subsection{Symplectic graphs}
-Let us finish the proof of Theorem~\ref{thm:have-oligomorphic-approximation}(\ref{item:rado-has-oligomorphic-approximation}).
-Here, let $\ff$ be the two-element field.
+Let us now explain the connection with the Rado graph and finish the proof of Theorem~\ref{thm:have-oligomorphic-approximation}(\ref{item:rado-has-oligomorphic-approximation}).
+Here, let $\ff = \ff_2$ be the finite field with two elements.
 \begin{definition}
-    For $n = 0, 1, 2, \ldots$, the \emph{symplectic graph} $\widetilde \W_n$ has vertices $\W_n$ and edges
+    For $n = 0, 1, 2, \ldots$, the \emph{symplectic graph} $\overline{\W_n}$ has vertices $\W_n$ and edges
     \[
         E(v_1, v_2) \;:\Longleftrightarrow\; \omega(v_1, v_2) = 1.
     \]
     This is indeed an undirected graph: as $\omega$ is alternating, we have $\omega(v_1, v_2) = -\omega(v_2, v_1) = \omega(v_2, v_1)$ over $\ff_2$.
 \end{definition}
 
-\begin{proposition}\label{prop:symplectic-vs-graph}
-    $\Aut(\widetilde \W_n) = \Aut(\W_n)$.
-\end{proposition}
+\begin{lemma}\label{lem:symplectic-vs-graph}
+    $\Aut(\overline{\W_n}) = \Aut(\W_n)$.
+\end{lemma}
 \begin{proof}
-    Clearly each isometric linear bijection of $\W_n$ is a graph automorphism of $\widetilde \W_n$.
-    Conversely, every graph automorphism $f \in \Aut(\widetilde \W_n)$ is evidently isometric.
-    To show that $f$ is linear, take $\lambda_1, \lambda_2 \in \ff$ and $v_1, v_2 \in \W$.
+    Clearly each isometric linear bijection $\W_n \to \W_n$ is a graph automorphism of $\overline{\W_n}$.
+    Conversely, every graph automorphism $f \in \Aut(\overline{\W_n})$ is evidently isometric.
+    To show that $f$ is linear, take $\lambda_1, \lambda_2 \in \ff$ and $v_1, v_2 \in \W_n$.
     We calculate:
     \begin{align*}
-        &\omega\Bigl( f(\sum_i \lambda_i v_i) - \sum_i \lambda_i f(v_i) , f(w) \Bigr) \\
-        ={}& \omega\Bigl( f(\sum_i \lambda_i v_i), f(w)\Bigr) - \sum_i \lambda_i \omega\bigl(f(v_i), f(w) \bigr) \\
-        ={}& \omega\Bigl( \sum_i \lambda_i v_i, w \Bigr) - \sum_i \lambda_i \omega( v_i, w ) \\
-        ={}& \omega(0, w) = 0
+        &\omega\Bigl( f(\sum_i \lambda_i v_i) - \sum_i \lambda_i f(v_i) ,\: f(w) \Bigr) 
+        = \omega\Bigl( f(\sum_i \lambda_i v_i), f(w)\Bigr) - \sum_i \lambda_i \omega\bigl(f(v_i), f(w) \bigr) \\
+        ={}& \omega\Bigl( \sum_i \lambda_i v_i, w \Bigr) - \sum_i \lambda_i \omega( v_i, w ) 
+        = \omega(0, w) = 0
     \end{align*}
     for all $f(w) \in f(\W_n) = \W_n$;
     since $\omega$ is non-degenerate, 
     we conclude that $f(\sum_i \lambda_i v_i) = \sum_i \lambda_i f(v_i)$.
 \end{proof}
 
-So the number of orbits in $\widetilde \W_n^k$ is precisely equal to the number of orbits in $\W_n^k$~---~in particular, it is bounded above by $\sum_{d=0}^k \begin{bsmallmatrix}k \\ d\end{bsmallmatrix}_2 \cdot 2^{\binom{d}{2}}$ independently of $n$ by Proposition~\ref{prop:symplectic-oligomorphic}.%
-\footnote{This is the $k$-th term in the \href{https://oeis.org/A028361}{OEIS sequence A028361}.}
-It remains to show $\widetilde \W_0 \subseteq \widetilde \W_1 \subseteq \widetilde \W_2 \subseteq \cdots$ embeds all finite graphs:
+So the number of orbits in $\overline{\W_n}^d$ is equal to the number of orbits in $(\W_n)^d$,
+which by Lemma~\ref{lem:symplectic-witt-extension} and Corollary~\ref{cor:W_infty-is-homogeneous} is bounded from above by the number of orbits in $(\bigcup_n \W_n)^d$.
+(We have equality if $n \geq d$.)
+This last depends on $d$ and not $n$.
 
-\begin{proposition}[{\cite[Thm.~8.11.2]{GR01}}]
-    Every graph on at most $2n$ vertices embeds into $\widetilde \W_n$.
-\end{proposition}
-\begin{proof}[Proof (without graph-theoretic jargon)]
+\begin{remark}
+    Let $\left\{\begin{smallmatrix}d \\ m\end{smallmatrix}\right\}$ count the number of equivalence relations with $m$ classes on a $d$-element set.
+    We have the following orbit counts of $d$-tuples:\footnote{These are the $d$-th terms in the OEIS sequences \href{https://oeis.org/A335390}{A335390}, \href{https://oeis.org/A028361}{A028361}, and \href{https://oeis.org/A006116}{A006116} respectively.}
+    \[
+        \myunderbrace{\sum_{m=0}^d \left\{\begin{matrix}d \\ m \end{matrix}\right\} \cdot 2^{\binom{m}{2}}}{Rado graph}
+        \quad\leq\quad \myunderbrace{\sum_{m = 0}^d \begin{bmatrix}d \\ m \end{bmatrix}_2 \cdot 2^{\binom{m}{2}}}{$\bigcup_n \W_n$}
+        \quad\geq \myunderbrace{\sum_{m = 0}^d \begin{bmatrix}d \\ m \end{bmatrix}_2.}{$\ff_2$-vector space}
+    \]
+\end{remark}
+
+So we only need to show that any finite graph $G$ can be embedded into some $\overline{\W_{n(G)}}$:
+
+\begin{lemma}[{\cite[Thm.~8.11.2]{GR01}}]
+    Every graph on at most $2n$ vertices embeds in $\overline{\W_n}$.
+\end{lemma}
+\begin{proof}[Proof (without jargon)]
 
     Let $G$ be a graph on at most $2n$ vertices. 
-    The conclusion is trivial when $n = 0$.
-    Also, if $G$ contains no edges, we can choose any $2n$ of the $2^n$ vectors in 
-    $\langle e_1, \ldots, e_n \rangle \subseteq \widetilde \W_n$.
+    Note that if $G$ contains no edges, we can choose any $2n$ of the $2^n$ vectors in 
+    the span of $e_1, \ldots, e_n$ in $\overline{\W_n}$.
     
-    So suppose $n \geq 1$ and $G$ has an edge $E(s, t)$.
+    So suppose that $n \geq 1$ and $G$ has an edge $E(s, t)$.
     Let $G_{s,t}$ be the graph with vertices $G \setminus \{s, t\}$ and with edges $E_{s,t}$ that we will specify later.
-    By induction, some embedding $f : G_{s, t} \to \widetilde \W_{n-1}$ exists.
-    Define $f' : G \to \widetilde \W_n$ by
+    By induction, some embedding $f : G_{s, t} \to \overline{\W_{n-1}}$ exists.
+    Define $f' : G \to \overline{\W_n}$ by
     \begin{align*}
-        x \in G_{s, t} &\mapsto f(x) - \lceil E(x, s) \rfloor  f_n + \lceil E(x, t) \rfloor  e_n \\
-        s &\mapsto e_n \\
-        t &\mapsto f_n
+        x \in G_{s, t} \mapsto f(x) - \lceil E(x, s) \rfloor f_n + \lceil E(x, t) \rfloor  e_n,\quad 
+        s \mapsto e_n,\quad 
+        t \mapsto f_n
     \end{align*}
-    where $\lceil \Phi \rfloor $ is $1$ if $\Phi$ holds and $0$ otherwise.
+    where $\lceil \Phi \rfloor $ is $1$ if $\Phi$ holds, and $0$ otherwise.
     On one hand, we have
     \begin{align*}
-        \omega(f'(x), f'(s)) &= \lceil E(x, s) \rfloor , \\
-        \omega(f'(x), f'(t)) &= \lceil E(x, t) \rfloor 
+        \omega(f'(x), f'(s)) = \lceil E(x, s) \rfloor, \quad
+        \omega(f'(x), f'(t)) = \lceil E(x, t) \rfloor 
     \end{align*}
     as desired.
     On the other,
     \begin{align*}
         \omega( f'(x_1), f'(x_2) ) 
         = \lceil E_{s,t}(x_1, x_2) \rfloor  
-        &+ \lceil E(x_1, s) \rfloor  \lceil E(x_2, t) \rfloor  \\
-        &- \lceil E(x_1, t) \rfloor  \lceil E(x_2, s) \rfloor 
+        + \lceil E(x_1, s) \rfloor  \lceil E(x_2, t) \rfloor
+        - \lceil E(x_1, t) \rfloor  \lceil E(x_2, s) \rfloor 
     \end{align*}
     tells us how we should define the edge relation $E_{s,t}$ in $G_{s,t}$ for $f'$ to be an embedding of graphs, 
-    i.e.~so that $\lceil E(x_1, x_2) \rfloor  = \omega( f'(x_1), f'(x_2) )$.
+    i.e.~so that $\omega( f'(x_1), f'(x_2) ) = \lceil E(x_1, x_2) \rfloor$.
 \end{proof}
 
-Note that $\bigcup_{i} \widetilde \W_i$ is not isomorphic to the Rado graph.
+Note that $\bigcup_{n} \overline{\W_n}$ is not isomorphic to the Rado graph.
 For instance, there are no common neighbours of $e_i$, $f_i$, and $e_i + f_i$:
 to have $1 = \omega(v, e_i + f_i) = \omega(v, e_i) + \omega(v, f_i) = 1 + 1$ is impossible.
-Since $\bigcup_{i} \widetilde \W_i$ and the Rado graph share the same age, the homogeneity of the latter means two things:
-\begin{bracketenumerate}
-    \item $\bigcup_{i} \widetilde \W_i$ cannot be a homogeneous graph as well;
-    \item nonetheless, we may consider the symplectic graphs $\widetilde \W_i$ as induced subgraphs of the Rado graph.
-\end{bracketenumerate}
-
-\begin{theorem} \label{thm:appendix-rado-oligo-approx}
-    The Rado graph is oligomorphically approximated by the $\widetilde \W_i$'s.
-\end{theorem}
+As both $\bigcup_{n} \overline{\W_n}$ and the Rado graph embed all finite graphs, the homogeneity of the latter means that $\bigcup_{n} \overline{\W_n}$ cannot be a homogeneous graph.
+Also, the zero vector is an isolated vertex, so $\overline{\W_1}, \overline{\W_2}, \dots$ are not homogeneous either~--~so this family is not a smooth approximation, but only an oligomorphic approximation of the Rado graph:
 
 \begin{corollary}
-    The Rado graph has the finite length property over any field of characteristic zero.
+    The Rado graph is oligomorphically approximated by the finite symplectic graphs (embedded in all possible ways in the Rado graph).
+    By Theorem~\ref{thm:weak-smooth-approximation-finite-length}, it has the finite length property over any field of characteristic $0$.
 \end{corollary}
 
+
 A different finite field $\innerfield$ can encode different structures.
-For example, the 3-element field allows us to prove the finite length property of the universal homogeneous digraph.\footnote{We are again grateful to Ehud Hrushovski for pointing this out.}
+For example, the 3-element field allows us to analogously prove the finite length property of the universal homogeneous digraph over any field of characteristic zero.\footnote{We are again grateful to Ehud Hrushovski for pointing this out.}

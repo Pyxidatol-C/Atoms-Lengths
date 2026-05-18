@@ -2,7 +2,7 @@
 
 \subsection{Proof of Theorem~\ref{thm:coeff-approximation}}
 For notational simplicity, we will prove the result for a single equivariant ordered orbit $\cal O \subseteq \A^I$.
-The general multi-orbited case is very similar, because we will be projecting onto a single orbit anyway.
+The general multi-orbit case is very similar, because we will be projecting onto a single orbit anyway.
 
 Consider the $2^{|I|}$ projected $S$-ordered orbits $\mathcal{O}|^{J}$ for $J \subseteq I$.
 Suppose that
@@ -15,7 +15,7 @@ and enumerate its entries as $a_1 < \dots < a_{|J|}$.
 Similarly, enumerate the entries of $f(a)$ as $b_1 < \dots < b_{|J'|}$.
 Then $\{a_1, \dots, a_{|J|}\} = \{ b_1, \dots, b_{|J'|} \}$ because $\A$ has no algebraicity \cite[Thm.~7.1.8]{hodges1993model}; 
 since the orbits are ordered, we must have $|J| = |J'|$ and $a_1 = b_1, \dots, a_{|J|} = b_{|J'|}$.
-That is, $f$ must be the obvious function that reindexes a $J$-tuple to a $J'$-tuple~---~hence we will write $a^{/J'}$ instead of $f(a)$, leaving $f$ implicit.
+That is, $f$ must be the obvious function that reindexes a $J$-tuple to a $J'$-tuple~--~hence we will write $a^{/J'}$ instead of $f(a)$, leaving $f$ implicit.
 
 Now, let $\mathcal{Q}_{1} = \mathcal{O}|^{J_1}, \dots, \mathcal{Q}_{t} = \mathcal{O}|^{J_t}$ be distinct projected $S$-ordered orbits up to $\Aut(\A/S)$-equivariant bijections,
 enumerated in such a way that $|J_1| \geq |J_2| \geq \dots \geq |J_t|$. (In particular, $J_1=I$ and $J_t=\emptyset$.)
@@ -50,7 +50,7 @@ enumerated in such a way that $|J_1| \geq |J_2| \geq \dots \geq |J_t|$. (In part
     Then $\widehat{W}$ is another equivariant subspace of $\Lin_\field \mathcal{O}$, 
     which can be seen as an approximation of $W$ by only looking at coefficients under $\restriction_1, \dots, \restriction_t$;
     in particular $W \subseteq \widehat W$.
-    But it turns out that $\widehat{W}$ is not an over-approximation:
+    But it turns out that $\widehat{W}$ coincides with $W$:
 \begin{lemma}\label{lem:coeff-approximation}
     For $i = 1, \dots, t, t+1$,
     \begin{align*}
@@ -87,18 +87,22 @@ But $v {\restriction_i}$ satisfies the next best property:
     Write $J'=J \setminus \{j'\}$.
     Then $J'$ belongs to some $\Jclass_{i'}$ with $i' > i $,
     so $v {\restriction_{i'}} = 0$. Now calculate (with $a\in\mathcal{O}|^{J_{i}\setminus\{j\}}$, $b\in{\cal Q}_i$, $c\in {\cal O}|^J$ and $d\in\cal O$):
+    \newtagform{noparen}{}{}
+    \usetagform{noparen}    
 \begin{align*}
 	(v{\restriction_i}|^{-j}(a))_J &= \sum_{b|^{-j}=a}(v{\restriction_i}(b))_J
 	= \sum_{b|^{-j}=a}v|^J(b^{/J}) 
 	= \sum_{c|^{-j'}=a^{/J'}}v|^J(c) \\
 	&= \sum_{d|^{J'}=a^{/J'}}v(d)
 	\,\, = v|^{J'}(a^{/J'}) = (v{\restriction_{i'}}(a))_{J'} = 0.
-    \claimqedhere
+    \tag{\claimqedhere} 
+    % without \tag or \text, this displays a black triangle instead
+    % but this hack does the job.
 \end{align*}    
 \end{claimproof}
 
-In light of Remark~\ref{rem:FF-EE}, from Theorem~\ref{thm:cog-span-generally} we get: 
-\[\Ker_{W {\restriction_{i}} (\mathcal{Q}_{i})} \mathcal{Q}_{i} \subseteq \Cog_{W {\restriction_{i}} (\mathcal{Q}_{i})} \mathcal{Q}_{i}.\]
+In light of Remark~\ref{rem:FF-EE}, from Theorem~\ref{thm:cog-span-generally} we get
+$\Ker_{W {\restriction_{i}} (\mathcal{Q}_{i})} \mathcal{Q}_{i} \subseteq \Cog_{W {\restriction_{i}} (\mathcal{Q}_{i})} \mathcal{Q}_{i}$.
 Furthermore:
 \begin{claim}\label{claim:cogs-arise-everywhere}
     $\Cog_{W {\restriction}_{i} (\mathcal{Q}_{i})} \mathcal{Q}_{i}$ is contained in
@@ -157,12 +161,12 @@ This completes the proof of Theorem~\ref{thm:coeff-approximation}.
 \subsection{Proof of Corollary~\ref{cor:2d-length}}
 Now we specialise (as done prematurely above) to the case where we have a single equivariant ordered orbit $\cal O \subseteq \A^d$.
 The maps $\{\restriction_i : \Lin_\FF \cal O \to \Lin_{\FF^{\Jclass_i}} \cal Q_i\}_{1 \leq i \leq t}$ are as before.
-We first bound the length of $\Lin_\field(\cal O)$ by above:
+We first bound the length of $\Lin_\field(\cal O)$ from above:
 
-\begin{proposition}\label{prop:length-upper-bound}
+\begin{corollary}\label{cor:length-upper-bound}
     Let $W_0 \subset W_1 \subset \cdots \subset W_l$ be a chain of $\Aut(\A/S)$-equivariant subspaces of $\Lin_\FF(\mathcal{O})$.
     Then $l \leq 2^{|I|}$. 
-\end{proposition}
+\end{corollary}
 \begin{proof}
     We obtain $t$ sequences of finite-dimensional vector spaces:
     \begin{align*}
@@ -174,11 +178,11 @@ We first bound the length of $\Lin_\field(\cal O)$ by above:
     At each of the $l$ steps, at least one of the $t$ containments must be strict:
     if two equivariant subspaces $W, W' \subseteq \Lin_\FF \cal O$ satisfy $W {\restriction_i}(\mathcal{Q}_i) = W' {\restriction_i}(\mathcal{Q}_i)$ for all $i=1,\ldots, t$,
     then $W = \widehat W = \widehat{W'} = W'$ by Lemma~\ref{lem:coeff-approximation}.
-    Now the $i$-th sequence can fit at most $\dim(\field^{\Jclass_i}) = \Jclass_i$ strict containments,
+    Now the $i$-th sequence can accommodate at most $\dim(\field^{\Jclass_i}) = |\Jclass_i|$ strict containments,
     so we must have $l \leq |\Jclass_1| + |\Jclass_2| + \dots + |\Jclass_t| = 2^{|I|}$. 
 \end{proof}
 
-To complement the upper bound from Proposition~\ref{prop:length-upper-bound}, we now exhibit a chain of equivariant subspaces whose length is precisely $\sum_{i=1}^t |\Jclass_i|$, using the same idea as~\cite[Cor.~4.12]{BFKM24}.
+To complement the upper bound from Corollary~\ref{cor:length-upper-bound}, we now exhibit a chain of equivariant subspaces whose length is precisely $\sum_{i=1}^t |\Jclass_i|$, using the same idea as~\cite[Cor.~4.12]{BFKM24}.
 
 Pick some $a\in \cal O$, and let $\pi_j$ (for $j \in I$) be the automorphisms from Lemma~\ref{lem:cog-fresh-full}.
 Given $J \in \Jclass_i$, define a vector
@@ -198,7 +202,7 @@ Given $J' \in \Jclass_{i'}$, we compute:
 Enumerating each $\Jclass_i$ in any order as $J_i^1, J_i^2, \dots, J_i^{|\Jclass_i|}$,
 we thus obtain a chain
 \begin{align*}
-    &\langle  \rangle \\
+    \langle  \rangle
     \subset{} &\langle v_{J_t^1} \rangle 
     \subset{} \langle v_{J_t^1}, v_{J_t^2} \rangle  
     \subset{} \cdots 
@@ -206,6 +210,6 @@ we thus obtain a chain
     \subset{} &\langle v_{J_t^1}, v_{J_t^2}, \dots, v_{J_t^{|\Jclass_t|}}, v_{J_{t-1}^1} \rangle 
      \subset{} \cdots
 \end{align*}
-of length $|\Jclass_t| + |\Jclass_{t-1}| + \cdots + |\Jclass_1| = 2^{|I|}$
---- observe that $\langle x , y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) = \langle x \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) + \langle y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'})$.
-We conclude that the upper bound from Proposition~\ref{prop:length-upper-bound} is tight.
+of length $|\Jclass_t| + |\Jclass_{t-1}| + \cdots + |\Jclass_1| = 2^{|I|}$~--~observe that 
+$\langle x , y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) = \langle x \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) + \langle y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'})$.
+We conclude that the upper bound from Corollary~\ref{cor:length-upper-bound} is tight.

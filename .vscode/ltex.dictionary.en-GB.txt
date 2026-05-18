@@ -1,4 +1,0 @@
-equivariant
-oligomorphic
-equivariance
-quotienting

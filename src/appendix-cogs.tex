@@ -63,30 +63,8 @@ $A^+$ to mean $\bigcup_{a^\pm\in A^\pm}\{a^+\}$,
 and $A^+ a$ to mean $\bigcup_{a^\pm\in A^\pm}\{a^+ a\}$.
 
 \subsection{Conflict resolution lemmas}
-The following sister lemmas, relying on free amalgamation as distilled in Lemma~\ref{lem:free-fresh} (and proved below), show how to merge conflict-free subsets of $\cal O$ in a way that avoids introducing new conflicts. 
+The following sister lemmas, relying on free amalgamation as distilled in Lemma~\ref{lem:free-fresh}, show how to merge conflict-free subsets of $\cal O$ in a way that avoids introducing new conflicts. 
 This will be useful in Sections~\ref{subsec:unobstructed} and~\ref{subsec:unambiguous}.
-
-\begin{proof}[Proof of Lemma~\ref{lem:free-fresh}]
-    Form the free amalgam of structures in ${\Cclass}_0$:
-% https://q.uiver.app/#q=WzAsNCxbMCwxLCJYIl0sWzEsMiwiWCBcXGN1cCBcXHt6XFx9Il0sWzEsMCwiWCBcXGN1cCBZIFxcY3VwIFxce3pcXH0iXSxbMiwxLCJYIFxcY3VwIFkgXFxjdXAgXFx7eiwgeidcXH0iXSxbMCwxLCJcXHN1YnNldGVxIiwxXSxbMCwyLCJcXHN1YnNldGVxIiwxXSxbMSwzLCJ4IFxcaW4gWCBcXG1hcHN0byB4LFxcIHogXFxtYXBzdG8geiciLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkb3R0ZWQifX19XSxbMiwzLCJcXHN1YnNldGVxIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZG90dGVkIn19fV1d
-\[\begin{tikzcd}
-	& {X \cup Y \cup \{z\}} & \\
-	X && {X \cup Y \cup \{z, z'\}} \\
-	& {X \cup \{z\}}
-	\arrow["\subseteq"{description}, dotted, from=1-2, to=2-3]
-	\arrow["\subseteq"{description}, from=2-1, to=1-2]
-	\arrow["\subseteq"{description}, from=2-1, to=3-2]
-	\arrow["{x \in X \mapsto x,\ z \mapsto z'}"{description}, dotted, from=3-2, to=2-3]
-\end{tikzcd}\]
-    so that no element of $Y \cup \{z\}$ is related to $z'$.
-    To make $X \cup Y \cup \{z, z'\}$ an $\sigma$-structure, 
-    inherit the order on $X \cup Y \cup \{z\}$ from $\A$,
-    and declare that $z < z'$, as well as $z' < a$ whenever $z<a$ for $a\in X \cup Y$. (This makes the above a diagram of embeddings in the presence of the order; we only use the bottom right embedding.)
-    By homogeneity, $X \cup Y \cup \{z, z'\}$ embeds into $\A$ via some $f$ which is the identity on $X \cup Y \cup \{z\}$;
-    again by homogeneity, we may extend the embedding \[ 
-        x \in X \mapsto x, \quad z \mapsto f(z')
-    \] to some automorphism $\tau$ that satisfies (\ref{item:tau-fixes-X}), (\ref{item:tau-frees-from-Yz}), and (\ref{item:tau-adds-epsilon}).
-\end{proof}
 
 \begin{lemma}\label{lem:?}
     Let $K$ and $V_0 \subseteq V$ be finite subsets of $\cal O$ such that 
@@ -122,14 +100,14 @@ This will be useful in Sections~\ref{subsec:unobstructed} and~\ref{subsec:unambi
     Then there exists some $\pi\in\Aut(\A)$ that, while fixing all atoms in $S$ and in $\sqrt{V_0}$, makes $V \cup \pi(K)$ free from relational conflicts.
 \end{lemma}
 \begin{proof}
-    By \autoref{lem:?} we may assume that $V \cup K$ is free from {\em equational} conflicts. 
+    By Lemma~\ref{lem:?} we may assume that $V \cup K$ is free from {\em equational} conflicts. 
     As before, fix $V_0, V$ and proceed by induction on the number of relationally conflicting locations in $V \cup K$.
     
     Let $(i, a)$ and $(j, b)$ be in a relational conflict; 
     without loss of generality $(i, a)$ is a location in $K$ and $(j, b)$ in $V$. 
     This is not an equational conflict, so $a\neq b$ (but possibly $i=j$). 
     Since there are no conflicts in $V_0\cup K$ or in $V$, 
-    we see that $(i, a)$ is not a location in $V$ and $(j, b)$ is not a location in $V_0 \cup K$~---~i.e.~that, 
+    we see that $(i, a)$ is not a location in $V$ and $(j, b)$ is not a location in $V_0 \cup K$~--~i.e.~that, 
     since there are no equational conflicts in $V \cup K$, we have $a\not\in \sqrt{V}$ and $b\not\in\sqrt{V_0\cup K}$.
     Also, $a,b\not\in S$.
     
@@ -195,7 +173,7 @@ We now invent a new element $z$, on which we impose the following relations with
     \[
         P(z) \;:\Longleftrightarrow\; P(a) \iff P(b);
     \]
-    \item for each binary relation $R \in \sigma_0$ and $s \in S$, $a^\pm \in A^\pm$, $b^\pm \in B^\pm$, $i \in I \setminus \{d\}$:
+    \item for each binary relation $R \in \sigma_0$ and $s \in S$, $a^\pm \in A^\pm$, $b^\pm \in B^\pm$, $i \in I \setminus \{j\}$:
     \begin{itemize}
         \item $R(z, s) \;:\Longleftrightarrow\; R(a, s) \iff R(b, s)$,
         \item $R(z, a^+_i) \;:\Longleftrightarrow\; R(a, a^+_i)$,
@@ -271,7 +249,7 @@ is a decomposition of $v$ into a sum of $\cal O$-cogs as required.
 \end{claim}
 \begin{claimproof}
 We proceed again by induction, first on $|I|$ then on the number of relational conflicts in $v$.
-The outer base case $I = \emptyset$ is trivial~---~we have $v = v() \cdot ( \between )$, and no conflicts arise~---~and the inner base case is just Claim~\ref{claim:!-free-decomposition}.
+The outer base case $I = \emptyset$ is trivial~--~we have $v = v() \cdot ( \between )$, and no conflicts arise~--~and the inner base case is just Claim~\ref{claim:!-free-decomposition}.
 
 Suppose that a location $(i, a)$ is part of a relational conflict in $v$.
 Since every location in $v^{i:a}|^{-i}$ is also a location in $v$, we know that $v^{i:a}|^{-i}$ has no equational conflicts, and by Lemma~\ref{lem:balanced-projected-subvector} it is balanced.

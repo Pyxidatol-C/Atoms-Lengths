@@ -1,21 +1,137 @@
 \section{Proof of Corollary~\ref{cor:lachlan-woodrow}}
-\textcolor{magenta}{Explain the tournaments and FO interpretations first.}
-    We rely on the intricate classification result of Lachlan and Woodrow~\cite{LachlanWoodrow_80} which says that any countable homogeneous graph, or its complement, is isomorphic to one of: 
+Let us begin by listing a few straightforward applications of Theorem~\ref{thm:ordered-free-amalg-has-finite-length}:
+the generically ordered expansion $\A$ of each $\A_0$ in Figure~\ref{fig:some-free-amalg-classes} has the finite length property over any field.
+Looking at rows~1 and~4 there, by Corollary~\ref{cor:free-finite-length} we immediately obtain Corollary~\ref{cor:lachlan-woodrow}(i) and~(iv):
+\begin{claim}\label{claim:ordered-and-equality-have-finite-length}
+    In light of Example~\ref{ex:generically-ordered-equality}, the ordered atoms $(\Q, <)$ and the equality atoms $(\N, =) \cong (\Q, =)$ have the finite length property over any field.
+\end{claim}
+
+\begin{claim}
+    Given any set $\mathscr{T}$ of finite tournaments, Henson's $\mathscr{T}$-free digraph has the finite length property over any field.
+\end{claim}
+
+\begin{figure}
+\begin{tabular}{llll}
+   & $\sigma_0$ & $\Cclass_0$ & $\A_0$ \\
+    \toprule
+    1.& $\{\ \}$ & $\Forb(\{\})$ & $(\N, =) \:\cong\: (\Q, =)$ \\
+    2.& $\{\ E(-,-)\ \}$ & $\Forb(\{\bigdot \rotatebox{90}{$\circlearrowleft$}, {\bigdot} {\rightleftarrows} {\bigdot}\})$ & Rado graph \\
+    3.& $\{\ E(-,-)\ \}$ & $\Forb(\{\bigdot \rotatebox{90}{$\circlearrowleft$}, {\bigdot} {\rightleftarrows} {\bigdot}, K_n\})$, & Henson's $K_n$-free graph \\
+    & & \quad for any $n \geq 3$ & \\
+    4.& $\{\ E(-,-)\ \}$ & $\Forb(\{\bigdot \rotatebox{90}{$\circlearrowleft$}, {\bigdot} {\rightarrow} {\bigdot}\} \cup \mathscr{T})$, & Henson's $\mathscr{T}$-free digraph \\
+    & & \quad for any set $\mathscr{T}$ of finite tournaments & \\
+    5.& $\{\ P(-)\ \}$ & $\Forb(\{\})$ & $(\N, \text{even numbers})$ \\
+    & & & $\cong (\{e^{i r} \mid r \in \Q\}, \text{right half-circle})$ \\
+    \bottomrule
+\end{tabular}
+\caption{Some Fraïssé limits of free amalgamation classes over at-most-binary vocabularies}\label{fig:some-free-amalg-classes}
+\end{figure}
+
+
+
+
+
+To deduce the finite length property of more structures, we now present a more general version of Corollary~\ref{cor:free-finite-length}.
+For that, we need the notion of first-order interpretation.
+\begin{definition}
+    Let $\A$ be an oligomorphic $\sigma$-structure.
+    A $\sigma'$-structure $\B$, where $\sigma'$ is a relational vocabulary possibly different from $\sigma$,
+    is \emph{first-order interpretable} in $\A$ if there exist:
+    \begin{bracketenumerate}
+        \item an orbit-finite set $X$ over $\A$, and
+        \item for each $R \in \sigma'$, with $R$ being $d$-ary, an $\Aut(\A)$-equivariant subset $X_R \subseteq X^{d}$
+    \end{bracketenumerate}
+    such that $\B$ and $(X, \{X_R\}_{R \in \sigma'})$ are isomorphic as $\sigma'$-structures.
+\end{definition}
+
+In particular, note that any first-order reduct $\B$ of $\A$ is first-order interpretable in $\A$ by using $\A$ itself as the underlying orbit-finite set.
+
+\begin{lemma}\label{lem:interpretation-preserves-finite-length}
+    If an oligomorphic structure $\A$ has the finite length property over a given field $\field$,
+    then so does any structure $\B$ that is first-order interpretable in $\A$.
+\end{lemma}
+\begin{proof}
+    Identify $\B$ with an orbit-finite set over $\A$ equipped with $\Aut(\A)$-equivariant relations.
+    Then, given $\pi \in \Aut(\A)$, the induced action $b \mapsto \pi(b)$ on $\B$ is an automorphism of $\B$.
+    So an $\Aut(\B)$-orbit of tuples in any $\B^d$ is also equivariant under $\Aut(\A)$, i.e.~it is a union of $\Aut(\A)$-orbits.
+    Since $\B^d$ is orbit-finite over $\A$, it can only have finitely many $\Aut(\B)$-orbits.
+    In short, $\B$ is oligomorphic because $\A$ is so.
+
+    Similarly, consider a chain of $\Aut(\B)$-equivariant subspaces in $\Lin_\FF \B^d$.
+    These spaces are necessarily $\Aut(\A)$-equivariant, 
+    so the chain must have bounded length by the finite length property of $\A$~--~since $\B^d$ is an orbit-finite set over $\A$.
+\end{proof}
+
+
+
+In addition to the above lemma, to prove Corollary~\ref{cor:lachlan-woodrow}(ii) and (iii) we need to rely on two classification results due to Lachlan and Woodrow. 
+These have intricate proofs but are simple to state:
+
+\begin{fact}[{\cite{LachlanWoodrow_80}}]
+    Any countable homogeneous graph is, up to complementation, isomorphic to one of: 
     \begin{romanenumerate}
         \item the Rado graph;
-        \item the $K_n$-free Henson graph, where $n \geq 3$;
+        \item Henson's $K_n$-free graph, where $n \geq 3$;
         \item $m$ disjoint copies of the complete graph $K_n$, where at least one of $m$ and $n$ is infinite.
+    \end{romanenumerate}    
+\end{fact}
+
+\begin{claim}
+    All countable homogeneous graphs have the finite length property over any field.
+\end{claim}
+\begin{claimproof}
+    As the complement of a graph $\A$ is a first-order reduct of $\A$,
+    when studying the length of $\Lin_\FF \A^d$ we only need to examine the structures of kinds (i), (ii) and (iii). 
+    For the first two kinds, the finite length property follows directly from Corollary~\ref{cor:free-finite-length} by looking at rows~2 and~3 of Figure~\ref{fig:some-free-amalg-classes}. 
+    The structures of kind (iii) are all first-order interpretable in the ordered atoms~--~see~\cite[Prop.~2.19 and Cor.~2.20]{BodirskyBodorMarimon_25}, 
+    and hence inherit the finite length property from them by Lemma~\ref{lem:interpretation-preserves-finite-length}.
+\end{claimproof}
+
+
+\begin{fact}[{\cite{Lachlan1984}}]
+    Any countable homogeneous tournament is isomorphic to one of:
+    \begin{romanenumerate}
+        \item $(\Q, <)$;
+        \item the Fraïssé limit of all finite tournaments;
+        \item 
+        the \emph{dense local order} $(\{e^{i r} \mid r \in \Q\}, \to)$ where $x \to y$ if and only if $0 < \arg(y / x) < \pi$,
+        i.e.~from $x$ to $y$ (which cannot be antipodal) the shorter circular path is anticlockwise.
+    \end{romanenumerate}        
+\end{fact}
+
+\begin{claim}
+    All countable homogeneous tournaments have the finite length property over any field.
+\end{claim}
+\begin{claimproof}
+    \begin{romanenumerate}
+        \item
+        Already shown in Claim~\ref{claim:ordered-and-equality-have-finite-length}.
+
+        \item
+        Recall that the ordered Rado graph, i.e.~the generically ordered expansion $(\A, E, <)$ of $(\A_0, E)$ from row~2 in Figure~\ref{fig:some-free-amalg-classes}, has the finite length property over any field.
+        Consider its first-order reduct $(\A, \to)$ where we define $x \to y$ by
+        \[
+            x \neq y\text{, and } E(x, y) \iff x < y.
+        \]
+        Then $(\A, \to)$ is a tournament that embeds all finite tournaments in such a way that, by a back-and-forth argument, one sees that it is homogeneous and isomorphic to the Fraïssé limit of all finite tournaments \cite[Sec.~2.2.1]{BPP15}.
+        Consequently, this latter structure inherits the finite length property from the ordered Rado graph.
+
+        \item
+        This time, consider $\mathbb{S} = \{ e^{i r} \mid r \in \Q \}$ equipped with $\to$ from (iii) and with
+        \[
+            P(z) \text{ if and only if } -\frac{\pi}{2} < \arg(z) < \frac{\pi}{2}
+        \]
+        from row~5 in Figure~\ref{fig:some-free-amalg-classes}.
+        Define $x < y$ by
+        \[
+            x \neq y\text{, and } (P(x) \Leftrightarrow P(y)) \iff x \to y.
+        \]
+        Then $(\mathbb{S}, P, <)$ embeds all total orderings of all $\{P\}$-structures and satisfies an extension property that, 
+        via a back-and-forth argument, shows it is homogeneous and isomorphic to the generically ordered expansion of $(\mathbb{S}, P)$~--~see~\cite[p.~18]{Nvt13}. %and~\cite[Ex.~3.26]{Bodirsky_2015}.
+        Now $(\mathbb{S}, P, <)$ has the finite length property over any field by Theorem~\ref{thm:ordered-free-amalg-has-finite-length}; 
+        its reduct $(\mathbb{S}, P)$, the dense local order, inherits this finite length property.
+        \claimqedhere
     \end{romanenumerate}
-    Since a graph $\A$ and its complement share the same automorphism group, 
-    when studying the length of $\Lin_\FF \A^d$ we only need to examine the structures of kinds (a), (b) and (c). 
-    For the first two kinds, the finite length property follows directly from Corollary~\ref{cor:free-finite-length}. 
-    The structures of kind (c) admit a first-order interpretation in the equality atoms, 
-    and hence they inherit the finite length property from them~---~we can only have fewer orbit-finite sets and orbit-finitely spanned vector spaces.
+\end{claimproof}
+
     
-    (In more detail, a \emph{first-order interpretation} $\B$ in $\A$ consists of an orbit-finite set over $\A$ equipped with equivariant relations.
-    Observe that, given $\pi \in \Aut(\A)$, the induced action $b \mapsto \pi(b)$ on $\B$ is an automorphism of $\B$.
-    So an $\Aut(\B)$-orbit of tuples in $\B^d$ is equivariant under $\Aut(\A)$, i.e.~a union of $\Aut(\A)$-orbits;
-    since $\A$ is oligomorphic, so is $\B$.
-    Similarly, consider a chain of $\Aut(\B)$-equivariant subspaces in $\Lin_\FF \B^d$.
-    Then these spaces are necessarily $\Aut(\A)$-equivariant, 
-    so the chain has bounded length because $\B^d$ is an orbit-finite set over $\A$.)
