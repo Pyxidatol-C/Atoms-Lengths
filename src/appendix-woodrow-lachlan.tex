@@ -39,12 +39,13 @@ For that, we need the notion of first-order interpretation.
     is \emph{first-order interpretable} in $\A$ if there exist:
     \begin{bracketenumerate}
         \item an orbit-finite set $X$ over $\A$, and
-        \item for each $R \in \sigma'$, with $R$ being $d$-ary, an $\Aut(\A)$-equivariant subset $X_R \subseteq X^{d}$
+        \item\label{item:fo-interpretation-definable-relations} for each $R \in \sigma'$, with $R$ being $d$-ary, an $\Aut(\A)$-equivariant subset $X_R \subseteq X^{d}$
     \end{bracketenumerate}
     such that $\B$ and $(X, \{X_R\}_{R \in \sigma'})$ are isomorphic as $\sigma'$-structures.
 \end{definition}
 
 In particular, note that any first-order reduct $\B$ of $\A$ is first-order interpretable in $\A$ by using $\A$ itself as the underlying orbit-finite set.
+In that case, as $\A$ is oligomorphic, we may replace ``$\Aut(\A)$-equivariant'' in (\ref{item:fo-interpretation-definable-relations}) with ``$\sigma$-definable''.
 
 \begin{lemma}\label{lem:interpretation-preserves-finite-length}
     If an oligomorphic structure $\A$ has the finite length property over a given field $\field$,
@@ -109,9 +110,9 @@ These have intricate proofs but are simple to state:
 
         \item
         Recall that the ordered Rado graph, i.e.~the generically ordered expansion $(\A, E, <)$ of $(\A_0, E)$ from row~2 in Figure~\ref{fig:some-free-amalg-classes}, has the finite length property over any field.
-        Consider its first-order reduct $(\A, \to)$ where we define $x \to y$ by
+        Consider its first-order reduct $(\A, \to)$, where we define $x \to y$ by
         \[
-            x \neq y\text{, and } E(x, y) \iff x < y.
+            x \neq y \qquad\wedge\qquad E(x, y) \iff x < y.
         \]
         Then $(\A, \to)$ is a tournament that embeds all finite tournaments in such a way that, by a back-and-forth argument, one sees that it is homogeneous and isomorphic to the Fraïssé limit of all finite tournaments \cite[Sec.~2.2.1]{BPP15}.
         Consequently, this latter structure inherits the finite length property from the ordered Rado graph.
@@ -119,17 +120,17 @@ These have intricate proofs but are simple to state:
         \item
         This time, consider $\mathbb{S} = \{ e^{i r} \mid r \in \Q \}$ equipped with $\to$ from (iii) and with
         \[
-            P(z) \text{ if and only if } -\frac{\pi}{2} < \arg(z) < \frac{\pi}{2}
+            P(z) \iff -\frac{\pi}{2} < \arg(z) < \frac{\pi}{2}
         \]
         from row~5 in Figure~\ref{fig:some-free-amalg-classes}.
-        Define $x < y$ by
+        Define a new binary relation $x < y$ by
         \[
-            x \neq y\text{, and } (P(x) \Leftrightarrow P(y)) \iff x \to y.
+            x \neq y \qquad\wedge\qquad (P(x) \Leftrightarrow P(y)) \iff x \to y.
         \]
         Then $(\mathbb{S}, P, <)$ embeds all total orderings of all $\{P\}$-structures and satisfies an extension property that, 
         via a back-and-forth argument, shows it is homogeneous and isomorphic to the generically ordered expansion of $(\mathbb{S}, P)$~--~see~\cite[p.~18]{Nvt13}. %and~\cite[Ex.~3.26]{Bodirsky_2015}.
-        Now $(\mathbb{S}, P, <)$ has the finite length property over any field by Theorem~\ref{thm:ordered-free-amalg-has-finite-length}; 
-        its reduct $(\mathbb{S}, P)$, the dense local order, inherits this finite length property.
+        Hence $(\mathbb{S}, P, <)$ has the finite length property over any field by Theorem~\ref{thm:ordered-free-amalg-has-finite-length}. 
+        But we may define $\to$ by an analogous formula using $P$ and $<$, so the dense local order $(\mathbb{S}, \to)$ inherits this finite length property as a first-order reduct.
         \claimqedhere
     \end{romanenumerate}
 \end{claimproof}

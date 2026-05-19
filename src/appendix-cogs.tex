@@ -45,7 +45,7 @@ Note that for any fixed $i,j\in I$, for all $c\in\cal O$ the atoms $c_i$ and $c_
 \item a {\em relational conflict}, if $a$ and $b$ are related in $\A_0$ but not in the same way as $c_i$ and $c_j$ for $c\in\cal O$.
 \end{itemize}
 (A situation where $a \neq b$ are not related by any relation in $\sigma_0$ at all does not constitute a conflict, even if $c_i$ and $c_j$ are related.) 
-As $a$ and $b$ are related if they are equal, we note an equational conflict is a special case of a relational one.
+As $a$ and $b$ are related if they are equal, we note that an equational conflict is a special case of a relational one.
 
 By a location in a vector $v$ we mean a location in the set $\vsup{v}$.
 The prototypical examples of vectors which are free from any conflicts are cogs (or any subvectors of cogs): 
@@ -96,7 +96,7 @@ This will be useful in Sections~\ref{subsec:unobstructed} and~\ref{subsec:unambi
 
 \begin{lemma}\label{lem:!}
     Let $K$ and $V_0 \subseteq V$ be finite subsets of $\cal O$ such that both $V_0\cup K$ and $V$ are free from relational conflicts.%
-    \footnote{Here and in Lemma~\ref{lem:!}, we may weaken the assumption that $V_0 \subseteq V$ and only require every location in $V_0$ to be a location in $V$.} 
+    \footnote{Here and in Lemma~\ref{lem:?}, we may weaken the assumption that $V_0 \subseteq V$ and only require every location in $V_0$ to be a location in $V$.} 
     Then there exists some $\pi\in\Aut(\A)$ that, while fixing all atoms in $S$ and in $\sqrt{V_0}$, makes $V \cup \pi(K)$ free from relational conflicts.
 \end{lemma}
 \begin{proof}
@@ -269,7 +269,7 @@ On the other hand, if $b = a^+_k$ for some $a^+ \in A^\pm$ and $k \in I \setminu
 then $j=k$, but this is not a conflict either, since $a^+a\in\cal O$ and $a=(a^+a)_i$.
 Also, $b \not\in S$.
 
-Let $Y$ consist of all the atoms $b$ that are in a relational conflict with $(i,a)$ in $V$. 
+Let $Y$ consist of all the atoms $b$ that are in a relational conflict with $(i,a)$ in $v$. 
 As $a \not\in S$ and $a \not\in \sqrt{A^\pm}$, we have shown that
 \[
     X = S \cup \sqrt{\vsup{v} \cup A^\pm} \setminus (Y \cup \{a\})   

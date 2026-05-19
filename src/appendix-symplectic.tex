@@ -10,7 +10,7 @@ and then explain how this helps with the Rado graph.
 \subsection{Symplectic vector spaces}
 Fix a finite field $\ff$.
 \begin{definition}
-    A \emph{symplectic vector space} is an $\ff$-vector space $\W$ 
+    A \emph{symplectic vector space} is a $\ff$-vector space $\W$ 
     equipped with a bilinear form $\omega: \W \times \W \to \ff$ that is
     \begin{bracketenumerate}
         \item \emph{alternating}: $\omega(v, v) = 0$ for all $v$; and
@@ -50,7 +50,7 @@ We shall see that symplectic subbases behave very much like linearly independent
 \end{lemma}
 \begin{proof}
     Suppose that $e_1, \ldots, e_n, f_1, \ldots, f_n$ do not already span $\W$;
-    take $v$ to be a witness (that is least according to some fixed enumeration of $\W$ 
+    take $v$ to be a witness (that is least with respect to some fixed enumeration of $\W$ 
     in the case it is infinite).
     Put
     \[
@@ -82,7 +82,7 @@ We may even allow some $e_i$ to appear without a corresponding $f_i$, under a fi
 \begin{proof}
     Suppose we have found $f_{n+1}, \ldots, f_{n+i}$ already such that
     \begin{align*}
-        &e_1, \ldots, e_n, e_{n+1}, \ldots e_{n+i}, e_{n+i+1}, e_{n+i+2}, \ldots, e_{n+k},\\ 
+        &e_1, \ldots, e_n, e_{n+1}, \ldots, e_{n+i}, e_{n+i+1}, e_{n+i+2}, \ldots, e_{n+k},\\ 
         &f_1, \ldots, f_n, f_{n+1}, \ldots, f_{n+i}
     \end{align*}
     satisfy \eqref{eq:symplectic-basis}.
@@ -134,19 +134,19 @@ We shall now show that they are all homogeneous:
     of $X$, and find a complementary subspace $X_1$ so that $X = X_0 \oplus X_1$.  
     Notice that $\omega$ is still non-degenerate (and certainly alternating) when restricted to $X_1$:
     as $\omega(x_1, x'_0 + x'_1) = \omega(x_1, x'_1)$, if $x_1 \in X_1$ satisfies $\omega(x_1, x'_1) = 0$ for all $x'_1 \in X_1$, then $x_1$ must be in $X_0 \cap X_1 = \{0\}$.
-    So $X_1$ is a symplectic subspace, and we may apply Lemma~\ref{lem:symplectic-basis} to find a symplectic basis $e_1, \dots, e_n, f_1, \dots, f_n$ for $X_1$. 
+    So $X_1$ is a symplectic subspace, and we may apply Lemma~\ref{lem:symplectic-basis} to find a symplectic basis $e_1, \dots, e_d, f_1, \dots, f_d$ for $X_1$. 
     
-    Now let $e_{n+1}, \dots, e_{n+k}$ be any basis for $X_0$.
+    Now let $x_1, \dots, x_k$ be any basis for $X_0$.
     Then the vectors
     \begin{align*}
-        &e_1, \ldots, e_n, x_1, \ldots, x_k, \\
-        &f_1, \ldots, f_n
+        &e_1, \ldots, e_d, x_1, \ldots, x_k, \\
+        &f_1, \ldots, f_d
     \end{align*}
     form a basis for $X$ and satisfy \eqref{eq:symplectic-basis}.
     As $\alpha$ is an isometric linear injection, the vectors
     \begin{align*}
-        &\alpha(e_1), \ldots, \alpha(e_n), \alpha(x_1), \ldots, \alpha(x_k), \\
-        &\alpha(f_1), \ldots, \alpha(f_n)
+        &\alpha(e_1), \ldots, \alpha(e_d), \alpha(x_1), \ldots, \alpha(x_k), \\
+        &\alpha(f_1), \ldots, \alpha(f_d)
     \end{align*}
     form a basis for $\alpha(X)$ and also satisfy \eqref{eq:symplectic-basis}.
     Therefore, we may apply Lemma~\ref{lem:symplectic-basis-and-a-half} twice and extend these to two symplectic bases for $\W_n$.
@@ -209,7 +209,7 @@ Whilst this follows from $\omega$-categoricity, we will use homogeneity to find 
 
         \item
         in the same orbit under isometric linear bijections $\bigcup_n \W_n \to \bigcup_n \W_n$ if and only if they have the same data~(1),~(2), and~(3),
-        since $\bigcup_n \W_n$ is moreover homogeneous as a symplectic vector space by Lemma~\ref{lem:symplectic-witt-extension}.
+        since $\bigcup_n \W_n$ is moreover homogeneous as a symplectic vector space by Corollary~\ref{cor:W_infty-is-homogeneous}.
     \end{itemize} 
     Also, given any $(I, \{\lambda_j\}_{j \not\in I}, \mu)$, we can find some $v_\bullet \in (\bigcup_n \W_n)^d$ with these data~--~put:
     \[
@@ -282,7 +282,7 @@ Here, let $\ff = \ff_2$ be the finite field with two elements.
 So the number of orbits in $\overline{\W_n}^d$ is equal to the number of orbits in $(\W_n)^d$,
 which by Lemma~\ref{lem:symplectic-witt-extension} and Corollary~\ref{cor:W_infty-is-homogeneous} is bounded from above by the number of orbits in $(\bigcup_n \W_n)^d$.
 (We have equality if $n \geq d$.)
-This last depends on $d$ and not $n$.
+This last depends on $d$ and not on $n$.
 
 \begin{remark}
     Let $\left\{\begin{smallmatrix}d \\ m\end{smallmatrix}\right\}$ count the number of equivalence relations with $m$ classes on a $d$-element set.

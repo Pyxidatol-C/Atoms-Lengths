@@ -1,4 +1,4 @@
-\section{Proofs missing in Section~\ref{sec:equivariant-subspaces}}\label{sec:appendix-eqsubsp}
+\section{Proofs for Section~\ref{sec:equivariant-subspaces}}\label{sec:appendix-eqsubsp}
 
 \subsection{Proof of Theorem~\ref{thm:coeff-approximation}}
 For notational simplicity, we will prove the result for a single equivariant ordered orbit $\cal O \subseteq \A^I$.
@@ -128,22 +128,23 @@ Furthermore:
     \begin{align*}
         w' {\restriction_{i'}}
         = \prod_{j \in J_{i}} (\mathrm{id} - \pi_j) w {\restriction_{i'}} 
-        = \sum_{c \in C_i} \sum_{J' \subseteq J_i} (-1)^{|J'|}  
+        = \sum_{c \in C_{i'}} \sum_{J' \subseteq J_i} (-1)^{|J'|}  
             w {\restriction_{i'}}(c) \cdot \left(\prod_{j \in J'} \pi_j c\right)
     \end{align*}
     where \[
-        C_i = \{ c\in{\cal Q}_{i'} \mid\ 
+        C_{i'} = \{ c\in{\cal Q}_{i'} \mid\ 
             \{c_j : j\in J_{i'}\} \supseteq \{a_j : j\in J_i\} 
         \ \}.
     \]
-    (The formula used in the proof of Theorem~\ref{thm:cogs-arise-everywhere} is a special case of this for $i'=1$ so that $J_{i'}=I$ and ${\cal Q}_{i'}={\cal O}$.) Now, if $i'>i$ then $C_i$ is empty, and so $w' {\restriction_{i+1}} = \cdots = w' {\restriction_{t}} = 0$. Moreover, if $i'=i$ then $C_i = \{a\}$ and we obtain the cog from before:
+    (The formula used in the proof of Theorem~\ref{thm:cogs-arise-everywhere} is a special case of this for $i'=1$ so that $J_{i'}=I$ and ${\cal Q}_{i'}={\cal O}$.) 
+    Now, if $i'>i$ then $C_{i'}$ is empty, and so $w' {\restriction_{i+1}} = \cdots = w' {\restriction_{t}} = 0$. Moreover, if $i'=i$ then $C_i = \{a\}$ and we obtain the cog from before:
     \[
         w' {\restriction_{i}} = \lambda \cdot \left(a \between \prod_{j \in J_{i}} \pi_j a\right).
     \]
 So $w'$ is a witness for the inclusion from the claim.
 \end{claimproof}
 
-This is enough to establish Lemma~\ref{lem:coeff-approximation} for $i$, assuming it holds for $i-1$.
+This is enough to establish Lemma~\ref{lem:coeff-approximation} for $i+1$, assuming it holds for $i$.
 Indeed, given $v \in \widehat W \cap \ker(\restriction_{i+1}) \cap \dots \cap \ker(\restriction_t)$, by the preceding claims
 we can find \[
     w \in W \cap \ker(\restriction_{i+1}) \cap \dots \cap \ker(\restriction_t)
@@ -159,7 +160,7 @@ This completes the proof of Theorem~\ref{thm:coeff-approximation}.
 
 
 \subsection{Proof of Corollary~\ref{cor:2d-length}}
-Now we specialise (as done prematurely above) to the case where we have a single equivariant ordered orbit $\cal O \subseteq \A^d$.
+Now we specialise (as already done above) to the case of a single equivariant ordered orbit $\cal O \subseteq \A^d$.
 The maps $\{\restriction_i : \Lin_\FF \cal O \to \Lin_{\FF^{\Jclass_i}} \cal Q_i\}_{1 \leq i \leq t}$ are as before.
 We first bound the length of $\Lin_\field(\cal O)$ from above:
 
@@ -203,13 +204,13 @@ Enumerating each $\Jclass_i$ in any order as $J_i^1, J_i^2, \dots, J_i^{|\Jclass
 we thus obtain a chain
 \begin{align*}
     \langle  \rangle
-    \subset{} &\langle v_{J_t^1} \rangle 
-    \subset{} \langle v_{J_t^1}, v_{J_t^2} \rangle  
+    \subset{} &\langle v_{J_1^1} \rangle 
+    \subset{} \langle v_{J_1^1}, v_{J_1^2} \rangle  
     \subset{} \cdots 
-    \subset{} \langle v_{J_t^1}, v_{J_t^2}, \dots, v_{J_t^{|\Jclass_t|}} \rangle \\
-    \subset{} &\langle v_{J_t^1}, v_{J_t^2}, \dots, v_{J_t^{|\Jclass_t|}}, v_{J_{t-1}^1} \rangle 
+    \subset{} \langle v_{J_1^1}, v_{J_1^2}, \dots, v_{J_1^{|\Jclass_1|}} \rangle \\
+    \subset{} &\langle v_{J_1^1}, v_{J_1^2}, \dots, v_{J_1^{|\Jclass_1|}}, v_{J_{2}^1} \rangle 
      \subset{} \cdots
 \end{align*}
-of length $|\Jclass_t| + |\Jclass_{t-1}| + \cdots + |\Jclass_1| = 2^{|I|}$~--~observe that 
+of length $|\Jclass_1| + |\Jclass_2| + \cdots + |\Jclass_t| = 2^{|I|}$~--~observe that 
 $\langle x , y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) = \langle x \rangle {\restriction_{i'}} (\mathcal{Q}_{i'}) + \langle y \rangle {\restriction_{i'}} (\mathcal{Q}_{i'})$.
 We conclude that the upper bound from Corollary~\ref{cor:length-upper-bound} is tight.
