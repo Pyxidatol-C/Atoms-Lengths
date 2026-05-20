@@ -142,7 +142,7 @@ For clarity, we summarise our assumptions:
  
 
 
-Before we prove Theorem~\ref{thm:ordered-free-amalg-has-finite-length} in Section~\ref{sec:cogs-turn}, let us state an easy consequence of it and give some examples.
+Before we prove Theorem~\ref{thm:ordered-free-amalg-has-finite-length} in Section~\ref{sec:cogs-turn}, let us state an easy consequence of it and give some examples (with more details in Appendix~\ref{sec:appendix-lachlan-woodrow}).
 Note that the Fraïssé limit $\A_0$ of $\Cclass_0$ is a first-order reduct of $\A$.
 To see this, notice that $\A$, when viewed as a $\sigma_0$-structure, embeds the same finite $\sigma_0$-structures as $\A_0$~--~namely, $\Cclass_0$.
 Moreover, it follows from a back-and-forth argument~\cite[Lem.~7.1.4]{hodges1993model} that the $\sigma_0$-structure $\A$ is also homogeneous and therefore isomorphic to $\A_0$.
@@ -609,7 +609,7 @@ Accordingly, we need to redefine $\Cog_\EE\cal O$ to be spanned by formal expres
 We still have $\Lin_{\FF^n} \cal O \supseteq \Lin_\EE \cal O \supseteq \Ker_\EE \cal O \supseteq \Cog_\EE \cal O$ as equivariant spaces over $\FF$.
 \lipicsEnd\end{remark}
 
-The proof of Theorem~\ref{thm:cog-span-generally} follows the lines of the example in Section~\ref{ex:extended-example}, by carefully removing atom conflicts from a vector before inventing a fresh atom that creates enough duos and cogs. Technical details are deferred to an extended version of this paper.
+The proof of Theorem~\ref{thm:cog-span-generally} follows the lines of the example in Section~\ref{ex:extended-example}, by carefully removing atom conflicts from a vector before inventing a fresh atom that creates enough duos and cogs. Technical details are given in Appendix~\ref{sec:appendix-cogs}.
 
 Putting $\EE = \FF$ in Theorem~\ref{thm:cog-span-generally}, we have~--~as discussed at the end of Section~\ref{subsec:finding-cogs}~--~established Theorem~\ref{thm:ordered-free-amalg-has-finite-length}.
 But by allowing $\EE$ to be finite-dimensional vector spaces, we can now describe all equivariant subspaces of an orbit-finite-dimensional vector space: 
@@ -655,7 +655,7 @@ we need only look at local sums of coefficients.
     Note that the length of $\Lin_\FF \A^2$ is still finite (and equal to $2^1 + 2^2 + 2^2$, as we will see below).
 \lipicsEnd\end{example}
 
-Going through the finite-dimensional subspaces of the $\FF^{n_i}$'s gives a complete list of the equivariant subspaces of $\Lin_\FF \A^d$, by Theorem~\ref{thm:coeff-approximation}, but note that it is far from being irredundant.
+Going through the finite-dimensional subspaces of the $\FF^{n_i}$'s gives a complete list of the equivariant subspaces of $\Lin_\FF \A^d$, by Theorem~\ref{thm:coeff-approximation} (with proof in Appendix~\ref{sec:appendix-eqsubsp}), but note that it is far from being irredundant.
 In particular, to bound the length of $\Lin_\FF \A^d$ from below, we still need to exhibit a long chain of equivariant subspaces.
 It is fortunately straightforward to adapt \cite[Cor.~4.12]{BFKM24} and establish an exact length:
 \begin{corollary}\label{cor:2d-length}
